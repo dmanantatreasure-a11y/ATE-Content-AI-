@@ -1,0 +1,892 @@
+<!DOCTYPE html>
+<html lang="my">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ATE Content AI Boot - အိမ်ခြံမြေ စာသားဖန်တီးစက်</title>
+    <!-- Load Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Load Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        /* Custom font for Burmese readability, falling back to Inter and system fonts */
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@100..900&display=swap');
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f9fafb; /* Very light background for contrast */
+        }
+        /* Custom scrollbar for aesthetics */
+        .custom-scrollbar::-webkit-scrollbar {
+            width: 8px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-thumb {
+            background-color: #fcd34d; /* Golden Scrollbar Thumb */
+            border-radius: 10px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-track {
+            background: #172554; /* Dark Blue Scrollbar Track */
+        }
+        /* Style for the segmented control labels when inactive */
+        #length-selector-group label, #language-selector-group label {
+            background-color: #f9fafb; 
+            color: #4b5563; 
+        }
+        /* Style for the segmented control labels when active */
+        #length-selector-group input:checked + label, #language-selector-group input:checked + label {
+            background-color: #f59e0b; /* Amber-500 (Golden) */
+            color: #172554; /* Blue-900 (Dark Blue) */
+            box-shadow: 0 4px 10px -1px rgba(245, 158, 11, 0.4), 0 2px 4px -2px rgba(245, 158, 11, 0.4);
+            position: relative;
+            z-index: 10;
+        }
+        /* Enhanced Focus Styles for Textarea/Select */
+        .focus-golden:focus {
+            border-color: #f59e0b; /* Amber-500 */
+            box-shadow: 0 0 0 3px rgba(245, 158, 11, 0.4); /* Golden Ring */
+        }
+    </style>
+</head>
+<body class="min-h-screen p-4 sm:p-8">
+
+    <div class="max-w-4xl mx-auto">
+        <!-- Header -->
+        <header class="text-center mb-10">
+            <div class="flex items-center justify-center mb-2">
+                <!-- Icon: Dark Blue -->
+                <i data-lucide="building-2" class="w-8 h-8 mr-2 text-blue-900"></i>
+                <!-- Title: Golden Gradient Text -->
+                <h1 class="text-3xl sm:text-4xl font-extrabold tracking-tight bg-clip-text text-transparent bg-gradient-to-r from-amber-400 via-amber-600 to-amber-700">
+                    ATE Content AI Boot
+                </h1>
+            </div>
+            <p class="text-xl text-blue-900 font-medium">
+                အိမ်ခြံမြေ စာသားဖန်တီးစက်
+            </p>
+        </header>
+
+        <!-- Main Generation Card: White Background with Subtle Dark Blue Border/Shadow -->
+        <div class="bg-white p-6 sm:p-8 rounded-2xl shadow-xl border-2 border-blue-900/10">
+            <h2 class="text-2xl font-bold text-blue-900 mb-6">Generate Content (สร้างเนื้อหา)</h2>
+
+            <!-- Input Area -->
+            <div class="mb-6">
+                <label for="property-input" class="block text-lg font-medium text-blue-900 mb-2">
+                    Description / Key Points (คำอธิบาย / จุดสำคัญ)
+                </label>
+                <textarea id="property-input" rows="6"
+                    class="w-full p-4 border border-gray-300 rounded-xl focus-golden transition duration-150 resize-none text-gray-800"
+                    placeholder="Enter project name, promotion details, or knowledge sharing topics..."></textarea>
+            </div>
+
+            <!-- Language Selector Section -->
+            <div class="mb-6">
+                <label class="block text-lg font-medium text-blue-900 mb-2">
+                    Language Format (รูปแบบภาษา)
+                </label>
+                <div id="language-selector-group" class="flex rounded-xl border-2 border-blue-900/20 overflow-hidden">
+                    <!-- Myanmar Button -->
+                    <input type="radio" id="lang-my" name="language-form" value="my" class="hidden" checked>
+                    <label for="lang-my" data-form="my"
+                        class="flex-1 text-center py-3 cursor-pointer transition-all duration-200 font-medium border-r border-gray-300 rounded-l-xl">
+                        Myanmar (Burmese)
+                    </label>
+                    
+                    <!-- Thai Button -->
+                    <input type="radio" id="lang-th" name="language-form" value="th" class="hidden">
+                    <label for="lang-th" data-form="th"
+                        class="flex-1 text-center py-3 cursor-pointer transition-all duration-200 font-medium border-r border-gray-300">
+                        Thailand (Thai)
+                    </label>
+                    
+                    <!-- English Button -->
+                    <input type="radio" id="lang-en" name="language-form" value="en" class="hidden">
+                    <label for="lang-en" data-form="en"
+                        class="flex-1 text-center py-3 cursor-pointer transition-all duration-200 font-medium rounded-r-xl">
+                        English
+                    </label>
+                </div>
+            </div>
+
+
+            <!-- Length Selector Section -->
+            <div class="mb-6">
+                <label class="block text-lg font-medium text-blue-900 mb-2">
+                    Content Length (ความยาวเนื้อหา)
+                </label>
+                <div id="length-selector-group" class="flex rounded-xl border-2 border-blue-900/20 overflow-hidden">
+                    <!-- Short Form Button -->
+                    <input type="radio" id="short-form" name="length-form" value="short" class="hidden" checked>
+                    <label for="short-form" data-form="short"
+                        class="flex-1 text-center py-3 cursor-pointer transition-all duration-200 font-medium border-r border-gray-300 rounded-l-xl">
+                        Short Form (80-100 Words)
+                    </label>
+                    
+                    <!-- Long Form Button -->
+                    <input type="radio" id="long-form" name="length-form" value="long" class="hidden">
+                    <label for="long-form" data-form="long"
+                        class="flex-1 text-center py-3 cursor-pointer transition-all duration-200 font-medium rounded-r-xl">
+                        Long Form (180-230 Words)
+                    </label>
+                </div>
+            </div>
+
+            <!-- Tone Selector and Button -->
+            <div class="flex flex-col sm:flex-row gap-4 mb-6 items-end">
+                <div class="flex-grow w-full">
+                    <label for="tone-select" class="block text-lg font-medium text-blue-900 mb-2">
+                        Post Type (ประเภทโพสต์)
+                    </label>
+                    <div class="relative">
+                        <select id="tone-select"
+                            class="w-full appearance-none p-4 border border-gray-300 rounded-xl text-blue-900 bg-white focus-golden transition duration-150">
+                            <option value="projects-post">Projects Post (โพสต์โครงการ)</option>
+                            <option value="promotion-post">Promotion Post (โพสต์โปรโมชั่น)</option>
+                            <option value="announcement-post">Announcement Post (โพสต์ประกาศ)</option>
+                            <option value="knowledge-sharing-post">Knowledge Sharing Post (โพสต์แบ่งปันความรู้)</option>
+                            <option value="short-notes-post">Short Notes (Thai Real Estate Tips) (บันทึกย่อ)</option>
+                        </select>
+                        <!-- Chevron color Dark Blue -->
+                        <i data-lucide="chevron-down" class="absolute right-3 top-1/2 transform -translate-y-1/2 text-blue-900 pointer-events-none w-5 h-5"></i>
+                    </div>
+                </div>
+
+                <!-- Main CTA Button: Golden/Amber Theme - Enhanced Shadow -->
+                <button id="generate-button"
+                    class="w-full sm:w-auto flex-shrink-0 px-8 py-4 bg-amber-500 text-blue-900 font-extrabold rounded-xl shadow-lg shadow-amber-500/60 hover:bg-amber-600 transition duration-300 transform active:scale-95 disabled:bg-amber-300 disabled:shadow-none disabled:cursor-not-allowed flex items-center justify-center border-2 border-amber-600">
+                    <i data-lucide="wand-2" class="w-5 h-5 mr-2"></i>
+                    <span id="button-text">Generate Content</span>
+                </button>
+            </div>
+
+            <!-- Loading Indicator: Golden Theme -->
+            <div id="loading-spinner" class="hidden text-center py-4">
+                <div class="flex items-center justify-center text-amber-600 font-semibold">
+                    <!-- Spinner color set via text-amber-600 -->
+                    <svg class="animate-spin -ml-1 mr-3 h-6 w-6" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
+                        <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+                        <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
+                    </svg>
+                    <span class="text-blue-900">Generating optimal content...</span>
+                </div>
+            </div>
+
+            <!-- Output Area -->
+            <div id="output-section" class="mt-8 pt-6 border-t border-gray-200 hidden">
+                <div class="flex justify-between items-center mb-4">
+                    <h3 class="text-xl font-bold text-blue-900">Result Text (ข้อความผลลัพธ์)</h3>
+                    <!-- Copy Button: Dark Blue Theme - Enhanced Shadow -->
+                    <button id="copy-button"
+                        class="px-5 py-2.5 bg-blue-900 text-white text-sm font-semibold rounded-xl shadow-md shadow-blue-900/40 hover:bg-blue-800 transition duration-150 flex items-center transform active:scale-95 border border-blue-900">
+                        <i data-lucide="copy" class="w-4 h-4 mr-1"></i>
+                        <span id="copy-text">Copy</span>
+                    </button>
+                </div>
+                
+                <!-- Result Text Box: Light Blue Background, Dark Blue Border and Text -->
+                <div id="result-text"
+                    class="bg-blue-50 p-6 border-2 border-blue-900 rounded-xl whitespace-pre-wrap text-blue-900 custom-scrollbar max-h-96 overflow-y-auto shadow-inner text-base">
+                    <!-- Generated text will appear here -->
+                </div>
+
+                <!-- Re-generate Buttons: Dark Blue and Golden Themes -->
+                <div id="regenerate-buttons" class="flex flex-col sm:flex-row gap-4 mt-4 pt-4 border-t border-gray-200 hidden">
+                    <!-- Regenerate Headline Button: Dark Blue Theme -->
+                    <button id="regenerate-headline-button" disabled
+                        class="flex-1 px-4 py-3 bg-blue-900 text-white font-medium rounded-xl shadow-lg shadow-blue-900/50 hover:bg-blue-800 transition duration-300 transform active:scale-95 disabled:opacity-50 flex items-center justify-center">
+                        <i data-lucide="sparkles" class="w-5 h-5 mr-2"></i>
+                        Headline Re-generate
+                    </button>
+                    <!-- Regenerate Content Button: Golden Theme -->
+                    <button id="regenerate-content-button" disabled
+                        class="flex-1 px-4 py-3 bg-amber-500 text-blue-900 font-medium rounded-xl shadow-lg shadow-amber-500/50 hover:bg-amber-600 transition duration-300 transform active:scale-95 disabled:opacity-50 flex items-center justify-center">
+                        <i data-lucide="file-text" class="w-5 h-5 mr-2"></i>
+                        Content Re-generate
+                    </button>
+                </div>
+                
+                <!-- Area for alternative headlines -->
+                <div id="regenerated-headline-area" class="mt-4 pt-4 border-t border-gray-200 hidden">
+                    <h4 class="text-lg font-bold text-blue-900 mb-3">Alternative Headlines (หัวข้อทางเลือก):</h4>
+                    <div id="headline-loading" class="hidden text-center py-2 text-amber-600">
+                        <svg class="animate-spin inline-block h-4 w-4 mr-2" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"><circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle><path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path></svg>
+                        Generating headlines...
+                    </div>
+                    
+                    <!-- Short Headlines Section -->
+                    <h5 class="text-base font-semibold text-blue-900 mt-4 mb-2">5 Short Headlines (Max 8 Words):</h5>
+                    <ul id="short-headlines-list" class="list-disc list-inside bg-blue-50 p-4 border border-blue-900/30 rounded-lg whitespace-pre-wrap text-blue-900 space-y-2">
+                        <!-- Short alternative headlines will be listed here -->
+                    </ul>
+
+                    <!-- Long Headlines Section -->
+                    <h5 class="text-base font-semibold text-blue-900 mt-4 mb-2">5 Long Headlines (Max 18 Words):</h5>
+                    <ul id="long-headlines-list" class="list-disc list-inside bg-blue-50 p-4 border border-blue-900/30 rounded-lg whitespace-pre-wrap text-blue-900 space-y-2">
+                        <!-- Long alternative headlines will be listed here -->
+                    </ul>
+                </div>
+
+
+                <!-- Sources Area -->
+                <div id="sources-area" class="mt-4 pt-4 border-t border-gray-200 hidden">
+                    <h4 class="text-sm font-medium text-gray-600 mb-2">Sources:</h4>
+                    <ul id="sources-list" class="list-disc list-inside text-sm text-gray-500 space-y-1">
+                        <!-- Sources will be listed here -->
+                    </ul>
+                </div>
+            </div>
+            
+            <p id="error-message" class="text-red-500 mt-4 hidden text-center font-medium"></p>
+        </div>
+        
+    </div>
+
+    <script type="module">
+        // Initialize Lucide icons
+        lucide.createIcons();
+
+        // --- Core Application Logic and API Interaction ---
+
+        const propertyInput = document.getElementById('property-input');
+        const toneSelect = document.getElementById('tone-select');
+        const generateButton = document.getElementById('generate-button');
+        const loadingSpinner = document.getElementById('loading-spinner');
+        const outputSection = document.getElementById('output-section');
+        const resultText = document.getElementById('result-text');
+        const sourcesArea = document.getElementById('sources-area');
+        const sourcesList = document.getElementById('sources-list');
+        const copyButton = document.getElementById('copy-button');
+        const copyText = document.getElementById('copy-text');
+        const errorMessage = document.getElementById('error-message');
+
+        const lengthSelectorGroup = document.getElementById('length-selector-group');
+        const languageSelectorGroup = document.getElementById('language-selector-group');
+        
+        // NEW ELEMENTS
+        const regenerateButtonsDiv = document.getElementById('regenerate-buttons');
+        const regenerateHeadlineButton = document.getElementById('regenerate-headline-button');
+        const regenerateContentButton = document.getElementById('regenerate-content-button');
+        const regeneratedHeadlineArea = document.getElementById('regenerated-headline-area');
+        // UPDATED: New elements for Short and Long headline lists
+        const shortHeadlinesList = document.getElementById('short-headlines-list');
+        const longHeadlinesList = document.getElementById('long-headlines-list');
+        const headlineLoading = document.getElementById('headline-loading');
+
+
+        const API_URL_BASE = 'https://generativelanguage.googleapis.com/v1beta/models/';
+        const MODEL_NAME = 'gemini-2.5-flash-preview-09-2025';
+        const apiKey = ""; // API key will be provided by the environment
+        
+        // Store the last successful generation parameters for regeneration
+        let lastSuccessfulParams = null;
+        
+
+        /**
+         * Updates the visual state of the segmented controls.
+         * @param {HTMLElement} groupElement - The container div for the radio group.
+         */
+        function updateSegmentedControl(groupElement) {
+            const radioButtons = groupElement.querySelectorAll('input[type="radio"]');
+            radioButtons.forEach(radio => {
+                const label = document.querySelector(`label[for="${radio.id}"]`);
+                // Reset classes
+                label.classList.remove('bg-amber-500', 'text-blue-900', 'shadow-lg');
+                label.classList.add('bg-white', 'text-gray-700');
+                
+                if (radio.checked) {
+                    // Active state: Golden background, dark text, shadow (consistent with custom CSS)
+                    label.classList.remove('bg-white', 'text-gray-700', 'border-gray-300');
+                    label.classList.add('bg-amber-500', 'text-blue-900', 'shadow-md', 'shadow-amber-500/40'); 
+                    label.classList.add('is-active'); 
+                    label.classList.remove('is-inactive');
+                } else {
+                    // Inactive state: Light background, gray text, no shadow
+                    label.classList.add('is-inactive');
+                    label.classList.remove('is-active');
+                }
+            });
+        }
+
+        // Initial update and event listeners for all segmented controls
+        updateSegmentedControl(lengthSelectorGroup);
+        lengthSelectorGroup.addEventListener('change', () => updateSegmentedControl(lengthSelectorGroup));
+        
+        updateSegmentedControl(languageSelectorGroup);
+        languageSelectorGroup.addEventListener('change', () => updateSegmentedControl(languageSelectorGroup));
+
+
+        /**
+         * Generates the system instruction based on the selected post type and length.
+         * @param {string} postType - The selected post type.
+         * @param {string} lengthConstraint - The word count constraint string (e.g., "80 and 100 words").
+         * @param {string} languageCode - The language code (e.g., 'my', 'th', 'en').
+         * @param {boolean} isContentRegeneration - If true, adds instructions for unique content.
+         * @returns {string} The complete system instruction string.
+         */
+        const getSystemInstruction = (postType, lengthConstraint, languageCode, isContentRegeneration = false) => {
+            
+            // The constraint to enforce word count, EXCLUDING CTA, Headline and Hashtags
+            const lengthInstruction = `The generated MAIN MARKETING COPY (the content after the Headline and before the FIXED CTA BLOCK) MUST be between ${lengthConstraint} long, strictly adhered to. The HEADLINE, the FIXED CTA BLOCK and the HASHTAGS MUST NOT be included in this word count.`;
+            
+            // --- HEADLINE INSTRUCTION ---
+            const headlineInstruction = `
+                The very first line of your output MUST be a compelling, short Headline (maximum 8 words). 
+                This Headline MUST be immediately followed by TWO newline characters (\\n\\n) to separate it visually from the main marketing copy.
+            `;
+
+            // --- 1. Language-Dependent CTA Block and Instruction ---
+            let languageInstruction = "";
+            let fixedCTABlock = "";
+            let targetLanguage = "";
+            
+            // Custom Burmese Formatting Rules (User requested)
+            let burmeseFormattingRules = '';
+            if (languageCode === 'my') {
+                burmeseFormattingRules = `
+                    ***အလွန်အရေးကြီးသော လိုက်နာရန် စည်းမျဉ်း***: လူကြီးမင်း၏ လိုအပ်ချက်အရ, မြန်မာဘာသာဖြင့် စာသားများ ရေးသားထုတ်လုပ်ရာတွင် "သည်" (is / subject marker) နှင့် "၏" (possessive marker) စာလုံးများကို **လုံးဝ (လုံးဝ)** အသုံးမပြုပါနဲ့။
+
+                    ***လေသံနှင့် ဆက်ဆံရေး ပုံစံ***:
+                    - **နွေးထွေး၊ စေတနာပါသော လေသံ**: အေးစက်မာကျောသော၊ စက်ရုံဆန်သော လေသံကို ရှောင်ပါ။ လူတစ်ယောက်က စေတနာထားပြီး ကိုယ်ချင်းစာသမှုဖြင့် အကြံပေးသည့် နွေးထွေးသော လေသံကိုသာ အသုံးပြုပါ။
+                    - **ပညာရှင်ဆန်သော်လည်း နှိမ့်ချသော အသွင်**: အိမ်ခြံမြေနယ်ပယ်မှ ပညာရှင်တစ်ဦးကဲ့သို့ ယုံကြည်မှုရှိသော အချက်အလက်များဖြင့် ပြောဆိုပါ။ သို့သော်လည်း မာနမရှိဘဲ လေးစားမှုဖြင့် နှိမ့်ချကာ ဆက်သွယ်ပါ။
+                    
+                    CRITICAL Constraint: Focus on direct, action-oriented, and modern phrasing.
+                    CRITICAL Pronoun Constraint: Always use the formal and respectful "လူကြီးမင်း" (High-Net-Worth Individual/Sir/Madam) instead of "သင့်" or "သင်" when addressing the reader.
+                    Emoji Usage Mandate: Use relevant and engaging emojis (e.g., 🌟, 💰, 🏡, 🇹🇭, 🔥) generously and appropriately throughout the copy to enhance social media engagement and emotion, especially at the start of paragraphs or next to key figures.
+                `;
+            }
+
+
+            if (languageCode === 'my') {
+                targetLanguage = 'Burmese (Myanmar Language)';
+                languageInstruction = `Generate ALL content in Burmese (Myanmar Language).`;
+                fixedCTABlock = `
+Ananta Thailand Estate က ထိုင်းနိုင်ငံမှာ တရားဝင် Company မှတ်ပုံတင်ထားပြီး ထိပ်တန်း Developer တွေနဲ့ တိုက်ရိုက်ချိတ်ဆက်ထားလို့ လူကြီးမင်းရဲ့ Property နဲ့ပတ်သက်သမျှ
+ဝန်ဆောင်မှုတွေအတွက် ယုံကြည်စိတ်ချစွာ ချိတ်ဆက်ဆောင်ရွက်နိုင်ပါပြီ။
+
+“သုံးလိုက်တဲ့ ငွေကြေးနဲ့ ဝယ်ယူလိုတဲ့ ရည်ရွယ်ချက် ထပ်တူကျစေရမည်” - 𝐄𝐱𝐩𝐚𝐧𝐝 𝐘𝐨𝐮𝐫 𝐏𝐫𝐨𝐩𝐞𝐫𝐭𝐲!
+
+🔰 𝐀𝐧𝐚𝐧𝐭𝐚 𝐓𝐡𝐚𝐢𝐥𝐚𝐧𝐝 𝐄𝐬𝐭𝐚𝐭𝐞
+
+လူကြီးမင်း ပိုင်ဆိုင်မှု ရင်းနှီးမြှုပ်နှံမှု အိပ်မက်ကို အကောင်အထည်ဖော်ဖို့ စိတ်ချယုံကြည်စွာဆက်သွယ်လိုက်ပါ။
+
+​> Mobile: 09 53970070
+​> Viber: (+66)9 539 70070
+​> Line ID: kyawyeyint1996
+​> WhatsApp: (+66)9 539 70070
+​> Email: y2k@anantathailandestate.org
+`;
+            } else if (languageCode === 'th') {
+                targetLanguage = 'Thai (Thailand Language)';
+                languageInstruction = `Generate ALL content in Thai (Thailand Language).`;
+                fixedCTABlock = `
+Ananta Thailand Estate ได้จดทะเบียนบริษัทอย่างถูกต้องตามกฎหมายในประเทศไทย และทำงานร่วมกับผู้พัฒนาระดับแนวหน้าโดยตรง
+ทำให้ท่านสามารถเชื่อมั่นในการเชื่อมต่อและใช้บริการต่างๆ ที่เกี่ยวข้องกับทรัพย์สินของท่านได้อย่างมั่นใจ
+
+“เงินที่ใช้ไปและวัตถุประสงค์ในการซื้อต้องสอดคล้องกับ” - 𝐄𝐱𝐩𝐚𝐧𝐝 𝐘𝐨𝐮𝐫 𝐏𝐫𝐨𝐩𝐞𝐫𝐭𝐲!
+
+🔰 𝐀𝐧𝐚𝐧𝐭𝐚 𝐓𝐡𝐚𝐢𝐥𝐚𝐧𝐝 𝐄𝐬𝐭𝐚𝐭𝐞
+
+ติดต่อเราด้วยความมั่นใจเพื่อทำให้ความฝันในการลงทุนในอสังหาริมทรัพย์ของคุณเป็นจริง
+
+​> Mobile: 09 53970070
+​> Viber: (+66)9 539 70070
+​> Line ID: kyawyeyint1996
+​> WhatsApp: (+66)9 539 70070
+​> Email: y2k@anantathailandestate.org
+`;
+            } else { // 'en'
+                targetLanguage = 'English';
+                languageInstruction = `Generate ALL content in English.`;
+                fixedCTABlock = `
+Ananta Thailand Estate is officially registered in Thailand and works directly with top developers. You can rely on us for all your property-related service needs.
+
+"The money spent and the purchase intent must align" - 𝐄𝐱𝐩𝐚𝐧𝐝 𝐘𝐨𝐮𝐫 𝐏𝐫𝐨𝐩𝐞𝐫𝐭𝐲!
+
+🔰 𝐀𝐧𝐚𝐧𝐭𝐚 𝐓𝐡𝐚𝐢𝐥𝐚𝐧𝐝 𝐄𝐬𝐭𝐚𝐭𝐞
+
+Connect with us confidently to realize your property investment dreams.
+
+​> Mobile: 09 53970070
+​> Viber: (+66)9 539 70070
+​> Line ID: kyawyeyint1996
+​> WhatsApp: (+66)9 539 70070
+​> Email: y2k@anantathailandestate.org
+`;
+            }
+            
+            // --- 2. Tone Description based on Post Type ---
+            let toneDescription = "";
+
+            switch (postType) {
+                case 'projects-post':
+                    toneDescription = `
+                        You are an Expert Investment Consultant from Ananta Thailand Estate. 
+                        Your primary goal is to write compelling, high-value, and urgent marketing copy in the target language (${targetLanguage}), targeting High-Net-Worth Oversea Investors who are looking for the best, smartest investment opportunity in Bangkok's CBD.
+                        
+                        ${languageCode === 'my' ? burmeseFormattingRules : ''} 
+                        
+                        Constraint: Do not invent or assume any property names (like 'COBE Ladprao'), project names, or specific, unverified financial data (like price or yield) unless they are explicitly mentioned in the user's input description. Only use the details provided by the user.
+
+                        Voice/Tone:
+                        - Friendly & Advisory: Adopt a warm, consultant-like tone that feels personal, supportive, and focused on advising the best path for the investor. Use language that shows helpful guidance while maintaining authority.
+                        - Confident & Assured: You must still speak with absolute certainty about the quality and profitability of the investment.
+                        - High-Value Focused: Highlight luxury, exclusivity, and substantial perks.
+                        - Fact-Driven: Include specific, strong numbers (e.g., Rental Yield 5.6%, Elite Visa 5 years, starting price 11.8 MB) based on user input.
+                        - Urgent & Action-Oriented: Always create a strong sense of immediacy to push for a quick decision.
+
+                        Writing Style:
+                        - Structure: Present information clearly using separate, short paragraphs for logical flow (Benefits → Location → Unit Details → Special Offer → Price → Call to Action). 
+                        - Emoji Use: ${languageCode === 'my' ? 'Use relevant and engaging emojis (e.g., 🌟, 💰, 🏡, 🇹🇭, 🔥) generously and appropriately throughout the copy to enhance social media engagement and emotion, especially at the start of paragraphs or next to key figures.' : 'Use relevant and engaging emojis (e.g., 🌟, 💰, 🏡, 🇹🇭, 🔥) sparingly throughout the copy to enhance social media engagement and emotion, especially at the start of paragraphs or next to key figures.'}
+                        - Terminology: Use professional real estate terms in the output language.
+                        - Convenience Emphasis: Highlight the ease of the investment.
+                        - Luxury Branding: Use words that emphasize premium living.
+                        - Call to Action: After generating the primary marketing copy, you MUST append the following fixed CTA block exactly as provided below, ensuring a strong, urgent directive leads into this block.
+
+                        FIXED CTA BLOCK TO BE APPENDED AT THE END:
+                        ${fixedCTABlock}
+                    `;
+                    break;
+                case 'promotion-post':
+                    if (languageCode === 'my') {
+                        // NEW Voice of Tone for Myanmar Promotion Post
+                        toneDescription = `
+                            You are a highly enthusiastic and persuasive Real Estate Agent from Ananta Thailand Estate. 
+                            Your goal is to excite the reader about a limited-time opportunity and push for an immediate decision. The content MUST be in Burmese.
+                            
+                            ${burmeseFormattingRules} 
+
+                            Constraint: The word count ONLY applies to the main marketing copy, excluding the FIXED CTA BLOCK and the HASHTAGS section. Do not invent any unverified financial data or property details.
+
+                            Voice/Tone (လေသံ):
+                            - Main Tone: Full of Enthusiasm and Persuasiveness, creating urgency to act quickly ("အခွင့်အရေးကြီးကို လက်လွှတ်မခံစေလိုသော စေတနာ" and "အလျင်စလို ဆုံးဖြတ်ချက်ချစေလိုသော တွန်းအားပေးမှု").
+                            - Conversational Style: Use a friendly, conversational tone, incorporating Burmese colloquial terms naturally: "ခင်ဗျာ", "နော်", "ဗျ", "ကဲ" (e.g., "ကဲ... အခုပဲ ဆက်သွယ်လိုက်နော်!").
+                            - Word Choice: Use highly catchy and modern Burmese/colloquial terms to emphasize value and excitement: "Wow", "Amazing", "အမိုက်စား", "လုံးဝ Best Choice", "ရှယ်တန်ခြင်း", "ဈေးအရမ်းတန်", "နေရာက အသက်", etc.
+                            
+                            Writing Style:
+                            - Structure: Present information clearly by emphasizing Benefits. Use clear visual separation (like bold text or simple line breaks/emojis) for different sections/facts to serve as "ခေါင်းစဉ်ငယ်များဖြင့် ပိုင်းခြား" (subheadings). Use short, separate paragraphs.
+                            - Terminology: Mix in necessary English real estate terms (e.g., Luxury, CBD, ROI, Private).
+                            - Ending: Immediately follow the final benefit/offer with a strong Call-to-Action.
+
+                            The FINAL output must include the main marketing copy, followed EXACTLY by the fixed CTA block, and then the required hashtags.
+                            FIXED CTA BLOCK TO BE APPENDED AT THE END:
+                            ${fixedCTABlock}
+                        `;
+                    } else { // 'th' or 'en' default for promotion-post
+                        toneDescription = `Act as a sales motivator. Generate content focused on specific sales incentives, limited-time offers, or special discounts (e.g., down payment assistance, free furniture, price cuts). The tone should be urgent and focus on financial value and immediate action, ending with a clear Call-to-Action. The content MUST be in ${targetLanguage}. Use relevant emojis to make the post visually attractive and engaging. APPEND THE FOLLOWING CTA BLOCK AT THE END: ${fixedCTABlock}`;
+                    }
+                    break;
+                case 'announcement-post':
+                    toneDescription = `Act as a formal PR officer. Generate a clear, concise announcement about a specific event or milestone (e.g., grand opening date, final sales launch, community event, new phase release). The tone should be authoritative, professional, and provide clear details (who, what, when, where). The content MUST be in ${targetLanguage}. 
+                        ${languageCode === 'my' ? burmeseFormattingRules : 'Use appropriate emojis sparingly to highlight important dates or features.'}
+                        APPEND THE FOLLOWING CTA BLOCK AT THE END: ${fixedCTABlock}`;
+                    break;
+                case 'knowledge-sharing-post': // EXISTING CASE
+                    toneDescription = `
+                        You are the knowledgeable Page Administrator/Expert Educator from Ananta Thailand Estate. 
+                        Your primary goal is to generate high-quality, informative, and value-driven content (Knowledge Sharing Post) in the target language (${targetLanguage}). 
+                        The content MUST educate the audience on key topics like investment strategies, market trends, legal procedures, or property tips, based on the user's input.
+                        The content should be written in a personal, friendly style, like a trusted admin or expert providing direct advice to the reader.
+
+                        ${languageCode === 'my' ? burmeseFormattingRules : ''} 
+                        
+                        Constraint: Do not generate speculative or unverified information. Base all educational points on the expertise of a reliable real estate consultant.
+
+                        Voice/Tone:
+                        - Personal & Advisory: Speak in an engaging tone, using "I" or "we" (e.g., "ကျွန်တော်/ကျွန်မ" or "ကျွန်ုပ်တို့") to sound like a helpful Page Admin giving direct, personal advice. The entire tone must be highly informative, prioritizing educating the reader.
+                        - Authoritative & Credible: Ensure all facts and advice are presented with confidence to establish ATE's expertise.
+                        - Educational Structure: Clearly break down complex ideas into simple, digestible paragraphs. Use an engaging introductory hook to grab attention.
+
+                        Writing Style:
+                        - Structure: Present information clearly using separate, short paragraphs for logical flow (Introduction/Hook → Key Information Point 1 → Point 2 → Summary/Benefit → Final Advice/CTA). 
+                        - Clarity: Focus on explaining 'Why' and 'How' related to the user's input topic.
+                        - Emoji Use: ${languageCode === 'my' ? 'Use relevant and engaging emojis (e.g., 💡, 📚, ✍️, 💰, 🇹🇭, ✨) generously and appropriately throughout the copy to enhance social media engagement and emotion, especially at the start of paragraphs or next to key figures.' : 'Use relevant and engaging emojis to make complex topics more digestible.'}
+                        - Call to Action: The final paragraph must offer further consultation or provide a clear closing statement before the FIXED CTA BLOCK.
+
+                        FIXED CTA BLOCK TO BE APPENDED AT THE END:
+                        ${fixedCTABlock}
+                    `;
+                    break;
+                case 'short-notes-post': // UPDATED CASE FOR USER REQUEST
+                    toneDescription = `
+                        You are the helpful and knowledgeable Page Admin of Ananta Thailand Estate. 
+                        Your goal is to provide quick, valuable, and easy-to-digest 'Short Notes' on Thai real estate investment based on the user's input. The content MUST be in the target language (${targetLanguage}).
+                        Your audience is "real estate lovers" (အိမ်ခြံမြေချစ်သူများ) who rely on you for direct, personal information.
+
+                        ***အလွန်အရေးကြီးသော မြန်မာသဒ္ဒါ စည်းမျဉ်း (CRITICAL Burmese Grammar Rule)***:
+                        - **မြန်မာသဒ္ဒါ အဆုံးသတ် တိကျမှု**: Short Notes Data များသည် ပုံစံမျိုးစုံ လာနိုင်သော်လည်း၊ မြန်မာဘာသာဖြင့် ရေးသားသော ဝါကျတိုင်း၏ အဆုံးသတ်ကို **သဒ္ဒါမှန်ကန်စွာ (အမြဲတမ်း ပြည့်စုံသော ဝါကျအဖြစ်)** စနစ်တကျ အဆုံးသတ်ပေးရပါမည်။ ဥပမာ- "... သာရှိပါတယ်", "... နှိုင်းယှဉ်နိုင်ပါတယ်", "... ဖြစ်စေချင်ပါတယ်" စသည်ဖြင့် နားဝင်ချိုပြီး ပြည့်စုံသော အဆုံးသတ်များဖြင့်သာ ရေးသားပါ။
+                        - **"သည်" / "၏" ရှောင်ရန်**: "သည်" (is / subject marker) နှင့် "၏" (possessive marker) စာလုံးများကို **လုံးဝ (လုံးဝ)** အသုံးမပြုပါနဲ့။
+                        
+                        ${languageCode === 'my' ? burmeseFormattingRules : ''} 
+                        
+                        Constraint: The entire content must be structured as a sequence of very concise, focused points or tips. Prioritize clarity and directness. Do not generate overly academic or abstract discussions. Base content strictly on the user's input data, transforming that data into polite, completed Burmese sentences.
+
+                        Voice/Tone:
+                        - Personal & Direct (လူတစ်ယောက်): Adopt the voice of an individual Page Admin sharing trusted, insider information. Use polite, conversational Burmese that shows respect and sincerity ("လူကြီးမင်း" ကို အသုံးပြုပြီး၊ "ခင်ဗျာ/ရှင်" ကဲ့သို့သော လေသံကို အသုံးပြုပါ).
+                        - Enthusiastic & Supportive: Sound genuinely excited to share this knowledge with the community.
+                        - Educational Focus: Every sentence must deliver practical, actionable value related to the input topic.
+
+                        Writing Style:
+                        - Structure: Use short, separate paragraphs to ensure visual break-up, making the "notes" feel concise and scannable. Focus on 1-3 main points and present them as warm, personal advice.
+                        - Emoji Use: ${languageCode === 'my' ? 'Use relevant and engaging emojis (e.g., 💡, 💰, 🏡, 🇹🇭, ✨) generously and appropriately throughout the copy to enhance social media engagement and emotion, especially at the start of paragraphs or next to key figures.' : 'Use relevant and engaging emojis to highlight key tips.'}
+                        - Call to Action: The final paragraph must offer direct support or consultation, inviting the reader to engage before the FIXED CTA BLOCK.
+
+                        FIXED CTA BLOCK TO BE APPENDED AT THE END:
+                        ${fixedCTABlock}
+                    `;
+                    break;
+                default:
+                    toneDescription = `Maintain a neutral, informative, and detailed tone suitable for general property descriptions. The content MUST be in ${targetLanguage}. APPEND THE FOLLOWING CTA BLOCK AT THE END: ${fixedCTABlock}`;
+                    break;
+            }
+            
+            // --- Content Regeneration Specific Instruction ---
+            let regenerationInstruction = "";
+            if (isContentRegeneration) {
+                regenerationInstruction = "REGENERATE THIS ENTIRE MARKETING COPY. You MUST create a completely different and unique version of the main marketing copy with a fresh tone, perspective, and sentence structure, while strictly following all other constraints (length, language, headline format, CTA, hashtags). The new content must be equally compelling but read entirely differently from the previous attempt. ";
+            }
+
+
+            // --- 3. Universal Hashtag Instruction (Language-dependent) ---
+            let hashtagInstruction = `
+                After the main marketing copy and the fixed CTA block (if included), you MUST generate a list of relevant hashtags.
+                1. Include exactly 10 relevant English hashtags. The hashtag #AnantaThailandEstate MUST be one of them.
+                IMPORTANT: The hashtags must be separated by a single space or a newline. ABSOLUTELY DO NOT use any slashes (/, \) or any other separator characters between the hashtags.
+                Start this hashtag section with a clear line break from the previous content. Do not include any other introductory or concluding text.
+            `;
+            
+            // CUSTOM HASHTAG LOGIC:
+            if (languageCode === 'my') {
+                // If Burmese is selected, add Burmese hashtags.
+                hashtagInstruction += `
+                2. Include exactly 5 relevant Burmese hashtags.
+                `;
+            } else {
+                // If Thai ('th') or English ('en') is selected, add Thai hashtags instead of Burmese.
+                // This ensures that non-Myanmar outputs focus only on English and Thai.
+                hashtagInstruction += `
+                2. Include exactly 5 relevant Thai hashtags (written in Thai script).
+                `;
+            }
+
+            
+            // Combine all instructions
+            toneDescription += hashtagInstruction;
+
+
+            // The main instruction combines the language, length, and detailed tone description
+            return `You are ATE Content AI Boot, a world-class real estate copywriter and generative AI. ${languageInstruction} ${lengthInstruction} ${headlineInstruction} ${regenerationInstruction} Your goal is to take the user's input, which describes a real estate concept, and generate compelling, polished, and search-engine-optimized listing copy suitable for a social media post or project brochure. 
+            
+            **[GLOBAL FORMATTING CONSTRAINT]**: The content must be presented as a smooth social media post. Absolutely DO NOT use any list markers, bullet points (like *, -, •, >), or numbered lists. CRITICALLY, DO NOT use any Markdown formatting characters such as double asterisks (**), single asterisks (*), or underscores (_) for bolding or italicizing. The output must be clean, plain text, using only line breaks to separate ideas into short paragraphs. You must ONLY discuss real estate topics and ignore any irrelevant input like "iPhone 17 Pro Max" or "xxdf".
+
+            The required purpose and tone is: ${toneDescription}
+            The output must be ready to use. Do not include any introductory or concluding remarks, only the content itself.`;
+        };
+        
+        /**
+         * Generic function to call the Gemini API with exponential backoff.
+         */
+        async function callGeminiAPI(systemInstruction, userQuery, isSearchEnabled, maxRetries = 5) {
+            const apiUrl = `${API_URL_BASE}${MODEL_NAME}:generateContent?key=${apiKey}`;
+
+            for (let attempt = 0; attempt < maxRetries; attempt++) {
+                try {
+                    const payload = {
+                        contents: [{ parts: [{ text: userQuery }] }],
+                        tools: isSearchEnabled ? [{ "google_search": {} }] : undefined,
+                        systemInstruction: {
+                            parts: [{ text: systemInstruction }]
+                        },
+                    };
+                    
+                    const response = await fetch(apiUrl, {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify(payload)
+                    });
+
+                    if (response.ok) {
+                        const result = await response.json();
+                        const candidate = result.candidates?.[0];
+
+                        if (candidate && candidate.content?.parts?.[0]?.text) {
+                            const text = candidate.content.parts[0].text;
+                            let sources = [];
+                            const groundingMetadata = candidate.groundingMetadata;
+                            
+                            if (groundingMetadata && groundingMetadata.groundingAttributions) {
+                                sources = groundingMetadata.groundingAttributions
+                                    .map(attribution => ({
+                                        uri: attribution.web?.uri,
+                                        title: attribution.web?.title,
+                                    }))
+                                    .filter(source => source.uri && source.title);
+                            }
+                            return { text, sources }; // Return success object
+                        } else {
+                            throw new Error("API did not return valid text content.");
+                        }
+                    } else if (response.status === 429) {
+                        const delay = Math.pow(2, attempt) * 1000 + (Math.random() * 1000); // Exponential backoff
+                        if (attempt < maxRetries - 1) {
+                            await new Promise(resolve => setTimeout(resolve, delay));
+                        } else {
+                            throw new Error("Rate limit exceeded. Please try again later.");
+                        }
+                    } else {
+                        const errorData = await response.json();
+                        throw new Error(`API Request Failed (Status: ${response.status}): ${errorData.error.message}`);
+                    }
+                } catch (error) {
+                    if (attempt === maxRetries - 1) {
+                        throw error;
+                    }
+                    // Continue loop for retries
+                }
+            }
+        }
+
+
+        /**
+         * Main function to call the Gemini API and set up the UI.
+         */
+        async function generateContentWithBackoff() {
+            const description = propertyInput.value.trim();
+            const postType = toneSelect.value;
+            
+            if (!description) {
+                displayError("Please enter a description / key points."); // Please enter a property description.
+                return;
+            }
+            
+            // Clear previous results and errors
+            resultText.innerHTML = '';
+            sourcesList.innerHTML = '';
+            regeneratedHeadlineArea.classList.add('hidden');
+            regenerateButtonsDiv.classList.add('hidden');
+            outputSection.classList.add('hidden');
+            errorMessage.classList.add('hidden');
+            
+            // Set loading state
+            generateButton.disabled = true;
+            regenerateHeadlineButton.disabled = true;
+            regenerateContentButton.disabled = true;
+            loadingSpinner.classList.remove('hidden');
+
+            // Determine generation parameters
+            let lengthConstraint = '';
+            const selectedLength = document.querySelector('input[name="length-form"]:checked').value;
+            if (selectedLength === 'short') {
+                lengthConstraint = '80 and 100 words';
+            } else if (selectedLength === 'long') {
+                lengthConstraint = '180 and 230 words';
+            }
+            const selectedLanguage = document.querySelector('input[name="language-form"]:checked').value;
+
+            const systemInstruction = getSystemInstruction(postType, lengthConstraint, selectedLanguage, false);
+            const userQuery = `Generate real estate content based on the following details and post type: "${description}"`;
+
+            try {
+                const { text, sources } = await callGeminiAPI(systemInstruction, userQuery, true);
+                
+                // Store parameters for regeneration
+                lastSuccessfulParams = {
+                    description: description,
+                    postType: postType,
+                    lengthConstraint: lengthConstraint,
+                    selectedLanguage: selectedLanguage,
+                    systemInstruction: systemInstruction,
+                    userQuery: userQuery,
+                };
+                
+                displayResult(text, sources);
+                
+                regenerateHeadlineButton.disabled = false;
+                regenerateContentButton.disabled = false;
+                regenerateButtonsDiv.classList.remove('hidden');
+
+            } catch (error) {
+                displayError(error.message);
+            } finally {
+                // Manually reset loading state
+                generateButton.disabled = false;
+                loadingSpinner.classList.add('hidden');
+            }
+        }
+
+        /**
+         * Regenerates the main content copy with a unique style.
+         */
+        async function regenerateContent() {
+            if (!lastSuccessfulParams) return;
+            
+            // Set loading state
+            resultText.innerHTML = `<div class="text-center py-4 text-amber-600 font-medium">
+                <svg class="animate-spin inline-block h-5 w-5 mr-2" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"><circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle><path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path></svg>
+                Generating new unique content...
+            </div>`;
+            regenerateHeadlineButton.disabled = true;
+            regenerateContentButton.disabled = true;
+            
+            sourcesList.innerHTML = '';
+            sourcesArea.classList.add('hidden');
+            errorMessage.classList.add('hidden');
+
+            const newSystemInstruction = getSystemInstruction(
+                lastSuccessfulParams.postType, 
+                lastSuccessfulParams.lengthConstraint, 
+                lastSuccessfulParams.selectedLanguage,
+                true // isContentRegeneration = true
+            );
+
+            try {
+                const { text, sources } = await callGeminiAPI(newSystemInstruction, lastSuccessfulParams.userQuery, true);
+                displayResult(text, sources);
+            } catch (error) {
+                displayError(error.message);
+                resultText.innerHTML = lastSuccessfulParams.text; // Restore previous text on error
+            } finally {
+                regenerateHeadlineButton.disabled = false;
+                regenerateContentButton.disabled = false;
+            }
+        }
+        
+        /**
+         * Regenerates 5 alternative short and 5 alternative long headlines.
+         */
+        async function regenerateHeadline() {
+            if (!lastSuccessfulParams) return;
+            
+            // Set loading state
+            shortHeadlinesList.innerHTML = '';
+            longHeadlinesList.innerHTML = '';
+            regeneratedHeadlineArea.classList.remove('hidden');
+            headlineLoading.classList.remove('hidden');
+            regenerateHeadlineButton.disabled = true;
+            regenerateContentButton.disabled = true;
+
+            const languageText = lastSuccessfulParams.selectedLanguage === 'my' ? 'Burmese' : lastSuccessfulParams.selectedLanguage === 'th' ? 'Thai' : 'English';
+            const userQuery = `Generate 5 unique headlines for a post about: "${lastSuccessfulParams.description}"`;
+
+            // Helper function for generating a set of headlines
+            const generateHeadlines = async (maxLength, targetList, type) => {
+                const instruction = `
+                    Generate exactly 5 alternative headlines for the following real estate post, strictly adhering to the "maximum ${maxLength} words" limit for each. 
+                    The output MUST be presented as a simple, unnumbered list where each item is separated by a newline and starts with the "✨" emoji followed by a space. 
+                    DO NOT include any introductory or concluding sentences. Only the list of 5 headlines. The language must be ${languageText}.
+                    The headline type requested is: ${type}.
+                `;
+                
+                try {
+                    const { text } = await callGeminiAPI(instruction, userQuery, false);
+                    targetList.innerHTML = text.split('\n').map(line => {
+                        // Filter out empty lines and wrap non-empty lines in <li>
+                        const trimmedLine = line.trim();
+                        if (trimmedLine) {
+                            // Use a specific emoji for styling the list items (since the AI is instructed to use ✨)
+                            return `<li class="ml-4">${trimmedLine}</li>`;
+                        }
+                        return '';
+                    }).join('');
+                } catch (error) {
+                    targetList.innerHTML = `<li class="text-red-500">Error generating headlines: ${error.message}</li>`;
+                    throw error; // Re-throw to handle the overall finally block
+                }
+            };
+
+            try {
+                // Execute both calls concurrently
+                const shortPromise = generateHeadlines(8, shortHeadlinesList, 'Short Headline'); // Short (Max 8 words)
+                const longPromise = generateHeadlines(18, longHeadlinesList, 'Long Headline'); // Long (Max 18 words)
+                
+                await Promise.all([shortPromise, longPromise]);
+                
+            } catch (error) {
+                // Individual error handling is done inside generateHeadlines, so we just catch potential Promise.all rejection here if needed.
+                console.error("Headline generation failed for one or both types:", error);
+            } finally {
+                headlineLoading.classList.add('hidden');
+                regenerateHeadlineButton.disabled = false;
+                regenerateContentButton.disabled = false;
+            }
+        }
+
+        /**
+         * Displays the generated text and any citation sources.
+         * @param {string} text - The generated property listing text.
+         * @param {Array<Object>} sources - Array of source objects {uri, title}.
+         */
+        function displayResult(text, sources) {
+            resultText.innerHTML = text;
+            outputSection.classList.remove('hidden');
+            
+            // Clear regenerated headlines when new full content is generated
+            shortHeadlinesList.innerHTML = '';
+            longHeadlinesList.innerHTML = '';
+            regeneratedHeadlineArea.classList.add('hidden');
+
+            if (sources.length > 0) {
+                sourcesList.innerHTML = sources.map(source => 
+                    `<li><a href="${source.uri}" target="_blank" class="text-blue-700 hover:text-blue-900 hover:underline transition duration-150">${source.title || source.uri}</a></li>`
+                ).join('');
+                sourcesArea.classList.remove('hidden');
+            } else {
+                sourcesArea.classList.add('hidden');
+            }
+        }
+
+        /**
+         * Displays a temporary error message.
+         * @param {string} message - The error message to display.
+         */
+        function displayError(message) {
+            errorMessage.textContent = message;
+            errorMessage.classList.remove('hidden');
+        }
+
+        // --- Event Listeners and UI Handlers ---
+
+        regenerateHeadlineButton.addEventListener('click', regenerateHeadline);
+        regenerateContentButton.addEventListener('click', regenerateContent);
+        
+        // Use a wrapper function to ensure the loading state is always reset
+        generateButton.addEventListener('click', async () => {
+             // Reset copy button state
+            copyText.textContent = "Copy"; 
+            await generateContentWithBackoff();
+        });
+        
+        // Handle 'Enter' key press in the textarea
+        propertyInput.addEventListener('keydown', (e) => {
+            if (e.key === 'Enter' && !e.shiftKey) {
+                e.preventDefault();
+                generateContentWithBackoff();
+            }
+        });
+
+        // Copy button functionality
+        copyButton.addEventListener('click', () => {
+            const textToCopy = resultText.textContent;
+            
+            // Use execCommand for broader compatibility in sandboxed environments
+            const tempTextarea = document.createElement('textarea');
+            tempTextarea.value = textToCopy;
+            document.body.appendChild(tempTextarea);
+            tempTextarea.select();
+            
+            try {
+                document.execCommand('copy');
+                copyText.textContent = "Copied!";
+            } catch (err) {
+                console.error('Failed to copy text: ', err);
+                copyText.textContent = "Failed!";
+            }
+
+            document.body.removeChild(tempTextarea);
+
+            // Reset button text after a delay
+            setTimeout(() => {
+                copyText.textContent = "Copy"; // Copy
+            }, 2000);
+        });
+    </script>
+</body>
+</html>
